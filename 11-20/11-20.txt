@@ -1,0 +1,193 @@
+Раздел 2: Вопросы 11–20
+11. Язык JavaScript
+
+JavaScript (JS) — язык программирования, изначально созданный для веб-разработки.
+Он выполняется в браузере и позволяет добавлять интерактивность (динамические элементы, кнопки, меню, анимации).
+
+В мобильной разработке JS используется для:
+
+создания гибридных приложений (Ionic, Cordova);
+
+кроссплатформенной разработки (React Native);
+
+взаимодействия с API и сервером (через fetch, Axios).
+
+Пример кода:
+
+let name = "Иван";
+console.log("Привет, " + name + "!");
+
+12. Node.js
+
+Node.js — это среда выполнения JavaScript вне браузера.
+Позволяет использовать JS для серверной логики, а также сборки мобильных приложений.
+
+Для чего нужен Node.js:
+
+управление зависимостями через npm;
+
+запуск скриптов;
+
+сборка проектов на React Native, Ionic, Flutter Web.
+
+Пример:
+
+npm install react-native-cli
+react-native init MyApp
+
+13. JSX — JavaScript XML
+
+JSX — это расширение синтаксиса JavaScript, позволяющее писать HTML-подобный код прямо внутри JS.
+Используется в React и React Native.
+
+Пример JSX:
+
+const App = () => {
+  return <Text>Привет, мир!</Text>;
+};
+
+
+Преимущество JSX — удобное создание интерфейсов и быстрая визуализация компонентов.
+
+14. React — библиотека для интерфейсов
+
+React — библиотека JavaScript, созданная Facebook (Meta).
+Используется для построения UI в вебе и мобильных приложениях (через React Native).
+
+Особенности:
+
+компонентный подход (всё — компонент);
+
+виртуальный DOM;
+
+декларативный стиль кода.
+
+Пример:
+
+function App() {
+  return <h1>Добро пожаловать!</h1>;
+}
+
+15. React Native
+
+React Native — фреймворк для кроссплатформенной мобильной разработки на JavaScript.
+Позволяет создавать приложения для Android и iOS из одного кода.
+
+Пример:
+
+import { Text, View } from 'react-native';
+
+export default function App() {
+  return (
+    <View>
+      <Text>Моё первое приложение</Text>
+    </View>
+  );
+}
+
+16. Установка Android Studio
+
+Android Studio — официальная IDE для Android-разработки.
+
+Шаги установки:
+
+Скачать с сайта developer.android.com/studio
+;
+
+Установить JDK (Java Development Kit);
+
+Настроить SDK и виртуальное устройство (AVD);
+
+Проверить запуск простого проекта.
+
+Совет: используйте последнюю стабильную версию и настройте путь JAVA_HOME.
+
+17. Установка Visual Studio Code
+
+VS Code — лёгкий, универсальный редактор от Microsoft.
+Подходит для разработки на JavaScript, React Native, Flutter и др.
+
+Плагины для мобильной разработки:
+
+React Native Tools;
+
+Flutter;
+
+Prettier (форматирование кода);
+
+GitLens (работа с Git).
+
+18. Flutter SDK
+
+Flutter — фреймворк от Google для кроссплатформенной разработки.
+Использует язык Dart.
+
+Особенности Flutter:
+
+один код для Android, iOS, Web, Desktop;
+
+высокая скорость работы (рендеринг напрямую через движок Skia);
+
+гибкая система виджетов.
+
+Установка Flutter:
+
+Скачать SDK с flutter.dev
+;
+
+Добавить путь в переменные среды;
+
+Проверить установку:
+
+flutter doctor
+
+19. Dart — язык для Flutter
+
+Dart — язык программирования от Google.
+Основное назначение — разработка интерфейсов и логики во Flutter.
+
+Особенности языка:
+
+строгая типизация;
+
+поддержка ООП;
+
+компиляция в нативный код.
+
+Пример:
+
+void main() {
+  var name = "Ваня";
+  print("Привет, $name!");
+}
+
+20. Основы проекта Flutter
+
+Структура проекта Flutter:
+
+my_app/
+ ┣ lib/          # Основной код приложения (main.dart)
+ ┣ android/      # Платформенный код для Android
+ ┣ ios/          # Код для iOS
+ ┣ pubspec.yaml  # Зависимости проекта
+
+
+Создание проекта:
+
+flutter create my_app
+cd my_app
+flutter run
+
+
+Главный файл:
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: Text('Привет, Flutter!'));
+  }
+}

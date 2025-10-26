@@ -1,0 +1,226 @@
+Раздел 3: Вопросы 21–35
+21. JSX-код
+
+JSX (JavaScript XML) — синтаксис, позволяющий писать HTML-подобный код прямо внутри JS.
+Используется в React и React Native для описания интерфейсов.
+
+Пример:
+
+const App = () => {
+  const name = "Иван";
+  return <Text>Привет, {name}!</Text>;
+};
+
+
+🔹 Переменные вставляются через фигурные скобки {}.
+🔹 JSX затем компилируется в чистый JavaScript.
+
+22. Понятие State (состояние)
+
+State — это данные, которые управляют отображением компонента.
+Если изменить состояние — интерфейс автоматически обновится.
+
+Пример:
+
+import { useState } from 'react';
+import { Button, Text, View } from 'react-native';
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <View>
+      <Text>Счётчик: {count}</Text>
+      <Button title=\"+1\" onPress={() => setCount(count + 1)} />
+    </View>
+  );
+}
+
+23. Понятие Props (свойства)
+
+Props — это параметры, передаваемые в компонент.
+Они позволяют настраивать внешний вид и поведение компонента.
+
+Пример:
+
+function Greeting(props) {
+  return <Text>Привет, {props.name}!</Text>;
+}
+
+<Greeting name=\"Ваня\" />
+
+24. Стиль компонента
+
+Стили объявляются как объекты в JavaScript и подключаются к компоненту через style.
+
+Пример:
+
+import { StyleSheet, Text } from 'react-native';
+
+const styles = StyleSheet.create({
+  title: {
+    fontSize: 24,
+    color: 'blue',
+  },
+});
+
+<Text style={styles.title}>Заголовок</Text>
+
+25. Цвета в мобильном приложении
+
+Цвета применяются к тексту, фону, рамкам и т.д.
+Можно использовать:
+
+имена цветов ('red', 'blue'),
+
+HEX-коды ('#00FF00'),
+
+rgba ('rgba(255,0,0,0.5)').
+
+Пример:
+
+<View style={{ backgroundColor: '#FFDD00' }}>
+  <Text style={{ color: 'black' }}>Жёлтый фон</Text>
+</View>
+
+26. Кнопки в мобильном приложении
+
+Типы кнопок:
+
+Button — стандартная кнопка;
+
+Pressable — для сложных кастомных действий;
+
+TouchableOpacity — добавляет эффект прозрачности при нажатии.
+
+Пример:
+
+<TouchableOpacity onPress={() => alert('Нажато!')}>
+  <Text>Нажми меня</Text>
+</TouchableOpacity>
+
+27. Обработчики событий
+
+Используются для реакции на действия пользователя.
+Основные:
+
+onPress — при нажатии,
+
+onChangeText — при вводе текста.
+
+Пример:
+
+<TextInput
+  placeholder=\"Введите имя\"
+  onChangeText={(text) => setName(text)}
+/>
+<Button title=\"OK\" onPress={() => console.log(name)} />
+
+28. Компоненты для списков
+
+FlatList — для простых списков,
+SectionList — для списков с заголовками разделов.
+
+Пример FlatList:
+
+<FlatList
+  data={[{id: '1', title: 'Первый'}, {id: '2', title: 'Второй'}]}
+  renderItem={({item}) => <Text>{item.title}</Text>}
+  keyExtractor={item => item.id}
+/>
+
+29. FlexBox
+
+FlexBox — система компоновки элементов.
+Позволяет адаптировать интерфейс под разные размеры экранов.
+
+Пример:
+
+<View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+  <Text>Лево</Text>
+  <Text>Центр</Text>
+  <Text>Право</Text>
+</View>
+
+30. Объединение нескольких стилей
+
+Можно объединить несколько стилей, передав их массивом:
+
+<Text style={[styles.base, styles.bold]}>Пример</Text>
+
+
+Если стили конфликтуют, приоритет имеет последний элемент массива.
+
+31. Шрифты в мобильном приложении
+
+Expo-Fonts используется для загрузки шрифтов.
+
+Пример:
+
+import * as Font from 'expo-font';
+import { useFonts } from 'expo-font';
+
+const [fontsLoaded] = useFonts({
+  Montserrat: require('./assets/fonts/Montserrat.ttf'),
+});
+
+
+Потом можно использовать fontFamily: 'Montserrat'.
+
+32. Навигация
+
+Навигация позволяет переходить между экранами.
+В React Native используется библиотека React Navigation.
+
+Виды:
+
+Stack (стековая),
+
+Tab (вкладки),
+
+Drawer (боковое меню).
+
+33. Стековая навигация
+
+Установка:
+
+npm install @react-navigation/native
+npm install @react-navigation/native-stack
+
+
+Пример:
+
+const Stack = createNativeStackNavigator();
+
+function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name=\"Главная\" component={HomeScreen} />
+        <Stack.Screen name=\"Профиль\" component={ProfileScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+34. Работа с консолью
+
+Для отладки используется console.log().
+Сообщения выводятся в консоль разработчика.
+
+Пример:
+
+console.log('Приложение запущено');
+
+35. Работа с сервером и JSON
+
+Для загрузки данных из сети используют fetch.
+JSON — это формат обмена данными между сервером и приложением.
+
+Пример:
+
+useEffect(() => {
+  fetch('https://jsonplaceholder.typicode.com/users')
+    .then(response => response.json())
+    .then(data => setUsers(data));
+}, []);
